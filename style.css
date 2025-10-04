@@ -1,0 +1,180 @@
+/* General Page Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: serif;
+}
+:root {
+    --text: #f5f7fa;
+    --border: #a5b4fc;          /* indigo-300 */
+    --bg-inner: rgba(12, 18, 28, 0.55);
+    --lap-divider: rgba(165, 180, 252, 0.35);
+}
+
+body {
+    font-family: serif;
+    background: url(back.png) no-repeat center/cover;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Container */
+.container {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Stopwatch Circles */
+.outer-circle {
+    position: relative;
+    width: 230px;
+    height: 230px;
+    border: 8px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+}
+
+.inner-circle {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    gap: 4px;
+    border-radius: 50%;
+    background: var(--bg-inner);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+/* Time Text */
+.text {
+    color: var(--text);
+}
+
+.text.hours {
+    font-size: 2.1rem; 
+    font-weight: bolder;
+}
+
+.text.minutes {
+    font-size: 1.9rem;
+    font-weight: 900;
+
+}
+
+.text.seconds {
+    font-size: 1.7rem;
+    font-weight: 600;
+
+}
+
+.text.miliseconds {
+    font-size: 1.2rem; 
+    font-weight: 500;
+}
+
+/* Buttons */
+.button-wrapper {
+    margin-top: 20px;
+}
+
+.button {      
+    border-radius: 8px;  
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    justify-content: space-between;
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.button:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.40);
+  transform: scale(1.09);
+}
+
+.play {
+    background: black;
+    border: 2px solid white;
+    color: white;
+}
+
+.pause {
+    background: black;
+    border: 2px solid white;
+    color: white;
+}
+
+.reset {
+    background: black;
+    border: 2px solid white;
+    color: white;
+}
+
+.lap {
+    background: black;
+    border: 2px solid white;
+    color: white;
+}
+
+/* Laps List */
+.laps-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+    color: var(--text);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.laps-list::-webkit-scrollbar {
+    display: none;
+}
+
+.laps-list li {
+    padding: 8px;
+    border-bottom: 1px solid var(--lap-divider);
+    text-align: left;
+}
+
+/* Clear All Button */
+.laps-clear-button {
+    margin-top: 10px;
+    font-family: serif;
+    font-weight: 600;
+    background: linear-gradient(135deg, #0EA5E9, #22D3EE); /* sky -> cyan */
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 5px;
+    color: var(--text);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.laps-clear-button:hover {
+    filter: brightness(1.1);
+    border: 1px solid var(--border);
+    transform: scale(1.08);
+}
